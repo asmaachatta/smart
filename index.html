@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SmartBackup - تطبيق بسيط لنسخ الملفات واستعادتها.">
+  <title>SmartBackup | النسخ الاحتياطي للبيانات</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SmartBackup الرئيسية">
+        <span class="brand-mark">S</span>
+        <span>Smart<span class="brand-light">Backup</span><small>حماية البيانات</small></span>
+      </a>
+      <div class="nav-label">القائمة الرئيسية</div>
+      <nav>
+        <button class="nav-item active" data-section="dashboard"><span>▦</span> لوحة التحكم</button>
+        <button class="nav-item" data-section="backup"><span>⬆</span> النسخ الاحتياطي</button>
+        <button class="nav-item" data-section="restore"><span>↻</span> استعادة الملفات</button>
+        <button class="nav-item" data-section="history"><span>◷</span> سجل العمليات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">؟</div>
+          <strong>هل تحتاج إلى مساعدة؟</strong>
+          <p>اطّلع على النصائح لحماية ملفاتك.</p>
+          <button id="helpBtn" class="help-link">عرض النصائح ←</button>
+        </div>
+        <div class="sidebar-foot">مشروع تكوين مهني · 2026–2027</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="فتح القائمة">☰</button>
+        <div><span class="eyebrow">إدارة الملفات</span><h1 id="pageTitle">لوحة التحكم</h1></div>
+        <div class="top-right"><span class="status-dot"></span><span>النظام جاهز</span><div class="avatar">SB</div></div>
+      </header>
+
+      <section class="page active" id="dashboard">
+        <div class="welcome">
+          <div><span class="welcome-tag">مساحة حماية بياناتك</span><h2>مرحباً بك! <span class="wave">👋</span></h2>
+          <p>احمِ مستنداتك المهمة ببضع نقرات فقط.</p></div>
+          <div class="welcome-art"><div class="art-cloud">☁</div><div class="art-shield">✓</div><div class="art-spark">✦</div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▣</span><span class="stat-note">منذ البداية</span></div><strong id="backupCount">0</strong><span class="stat-caption">عمليات النسخ الاحتياطي</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="stat-note">الحالة العامة</span></div><strong class="stat-word">جاهز</strong><span class="stat-caption">التطبيق يعمل بشكل طبيعي</span></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">◷</span><span class="stat-note">آخر نشاط</span></div><strong class="stat-word" id="lastBackup">—</strong><span class="stat-caption">آخر عملية نسخ احتياطي</span></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel quick-panel"><div class="panel-heading"><div><span class="eyebrow">وصول سريع</span><h3>ماذا تريد أن تفعل؟</h3></div><span class="heading-icon">✦</span></div>
+            <div class="action-list">
+              <button class="action-card" data-go="backup"><span class="action-icon blue">⬆</span><span><b>إنشاء نسخة احتياطية</b><small>نسخ ملفاتك في أرشيف ZIP.</small></span><span class="chevron">←</span></button>
+              <button class="action-card" data-go="restore"><span class="action-icon green">↻</span><span><b>استعادة الملفات</b><small>استرجاع محتويات نسخة ZIP.</small></span><span class="chevron">←</span></button>
+              <button class="action-card" data-go="history"><span class="action-icon purple">◷</span><span><b>عرض سجل العمليات</b><small>الاطلاع على العمليات السابقة.</small></span><span class="chevron">←</span></button>
+            </div>
+          </article>
+          <article class="panel tips-panel"><div class="panel-heading"><div><span class="eyebrow">إرشادات مفيدة</span><h3>نصيحة اليوم</h3></div><span class="bulb">✧</span></div>
+            <div class="tip-illustration">🛡️</div><h4>احتفظ بنسخة منفصلة</h4><p>احفظ النسخ الاحتياطية على مفتاح USB أو قرص خارجي، ثم افصله بعد انتهاء العملية.</p><div class="tip-bottom"><span class="tip-dot"></span> عادة جيدة لحماية بياناتك.</div>
+          </article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-heading"><div><span class="eyebrow">المتابعة</span><h3>النشاط الأخير</h3></div><button class="text-button" data-go="history">عرض الكل ←</button></div><div id="recentList" class="empty-state"><span class="empty-icon">◷</span><b>لا توجد عمليات حالياً</b><small>ستظهر عمليات النسخ الاحتياطي هنا.</small></div></article>
+        <p class="disclaimer">SmartBackup مشروع تعليمي. تتم معالجة الملفات داخل متصفحك ولا يتم إرسالها إلى خادم.</p>
+      </section>
+
+      <section class="page" id="backup">
+        <div class="section-intro"><span class="eyebrow">حماية الملفات</span><h2>إنشاء نسخة احتياطية</h2><p>حدد الملفات أو المجلد الذي تريد الاحتفاظ بنسخة منه.</p></div>
+        <article class="panel workflow-panel">
+          <div class="step-heading"><span class="step-number">1</span><div><h3>اختيار الملفات</h3><p>يمكنك اختيار عدة ملفات أو مجلد كامل.</p></div></div>
+          <label class="drop-zone" for="backupFiles" id="dropZone"><span class="upload-symbol">↑</span><b>اسحب الملفات إلى هنا</b><span>أو انقر لاختيارها من جهازك</span><small>يمكن اختيار مجلد حسب المتصفح المستخدم.</small><input type="file" id="backupFiles" multiple webkitdirectory></label>
+          <div id="selectedFiles" class="selected-files hidden"></div>
+          <div class="step-heading second-step"><span class="step-number">2</span><div><h3>إنشاء النسخة الاحتياطية</h3><p>سيتم جمع الملفات المحددة في ملف ZIP قابل للتنزيل.</p></div></div>
+          <div class="backup-summary"><span class="summary-icon">📦</span><div><b>أرشيف النسخ الاحتياطي</b><small>ملف ZIP يحتوي على العناصر المحددة.</small></div><span class="summary-badge">ZIP</span></div>
+          <button class="primary-btn" id="createBackup" disabled>⬆ &nbsp; إنشاء النسخة الاحتياطية</button>
+          <div id="backupMessage" class="message hidden" role="status"></div>
+        </article>
+        <div class="info-note"><span>ⓘ</span><p><b>معلومة:</b> اختر مكاناً آمناً لحفظ ملف ZIP الذي تم تنزيله، مثل مفتاح USB أو قرص خارجي.</p></div>
+      </section>
+
+      <section class="page" id="restore">
+        <div class="section-intro"><span class="eyebrow">استرجاع البيانات</span><h2>استعادة نسخة احتياطية</h2><p>افتح ملف ZIP الذي أنشأه SmartBackup لاسترجاع ملفاتك.</p></div>
+        <article class="panel workflow-panel">
+          <div class="step-heading"><span class="step-number">1</span><div><h3>اختيار ملف النسخة الاحتياطية</h3><p>حدد ملف ZIP الذي حفظته سابقاً.</p></div></div>
+          <label class="drop-zone restore-zone" for="restoreFile"><span class="restore-symbol">↻</span><b>اختيار أرشيف النسخ الاحتياطي</b><span>الصيغة المقبولة: .zip</span><input type="file" id="restoreFile" accept=".zip,application/zip"></label>
+          <div id="restoreInfo" class="file-info hidden"></div>
+          <div class="step-heading second-step"><span class="step-number">2</span><div><h3>استرجاع الملفات</h3><p>سيتم تنزيل الملفات المستخرجة بشكل منفصل.</p></div></div>
+          <button class="primary-btn" id="restoreBtn" disabled>↻ &nbsp; استعادة الملفات</button>
+          <div id="restoreMessage" class="message hidden" role="status"></div>
+        </article>
+        <div class="info-note"><span>ⓘ</span><p><b>تنبيه:</b> تحقق من محتويات الأرشيف قبل الاستعادة. سيقوم المتصفح بتنزيل الملفات المسترجعة، ويمكنك اختيار مكان حفظها.</p></div>
+      </section>
+
+      <section class="page" id="history">
+        <div class="section-intro"><span class="eyebrow">سجل العمليات</span><h2>سجل النشاط</h2><p>اعرض عمليات النسخ والاستعادة التي تمت من هذا المتصفح.</p></div>
+        <article class="panel history-panel"><div class="panel-heading"><div><span class="eyebrow">نشاطي</span><h3>العمليات المسجلة</h3></div><button class="clear-btn" id="clearHistory">مسح السجل</button></div><div id="historyList" class="empty-state"><span class="empty-icon">◷</span><b>لا توجد عمليات مسجلة</b><small>ستظهر العمليات المنفذة هنا.</small></div></article>
+        <div class="info-note"><span>ⓘ</span><p>يتم حفظ سجل العمليات محلياً في المتصفح. وهو لا يغني عن الاحتفاظ بملفات النسخ الاحتياطية نفسها.</p></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 SmartBackup · مشروع تكوين مهني</span><span>بسيط · عملي · مفيد</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
